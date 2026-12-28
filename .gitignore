@@ -1,0 +1,11 @@
+# Recordings can show private things and are too large for git
+/videos/
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.m4a
+build/
+__pycache__/
+.venv/
+.env

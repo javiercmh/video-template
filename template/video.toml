@@ -1,0 +1,82 @@
+# Everything about this video. Paths start at this folder, times are in seconds.
+fps = 60
+
+# Where the webcam sits in the recordings, in pixels of a 1920x1080 picture. Remove this section if there is no webcam.
+[webcam]
+x = 1572
+y = 801
+width = 348
+height = 279
+
+[clips]
+intro = "recordings/intro.mp4"
+demo = "recordings/demo.mp4"
+# A clip without the webcam in it, such as an animation or a picture of a screen:
+# animation = { file = "clips/animation.mp4", webcam = false }
+
+# Parts of the picture: [x, y, width]. The height follows (16:9). "full" always exists.
+[crops]
+browser = [0, 120, 1700]     # leaves out the tabs and the address bar
+detail = [300, 300, 900]
+
+# The video, in order. transcribe.py gives you the times.
+[[cut]]
+clip = "intro"
+start = 1.0
+end = 5.0
+note = "What the problem is"
+
+[[cut]]
+clip = "demo"
+start = 2.0
+end = 9.0
+crop = "browser"
+zoom = [[4.0, "detail"], [7.5, "browser"]]     # at second 4 of the clip, move to "detail", then back
+label = "Example"
+note = "How it works"
+
+# More settings for a cut:
+#   speed = 1.5                                     faster (picture and voice)
+#   mute = true                                     without its sound
+#   exact = true                                    don't move the cut to the nearest quiet moment
+#   picture = { clip = "demo", start = 12.0 }       other pictures while the voice goes on; also speed = 2 or still = true
+#   hold = 8                                        stay on the picture for 8 more seconds, without sound
+#   end_screen = true                               show the end screen, with the voice of this cut
+
+[[cut]]
+clip = "intro"
+start = 6.0
+end = 8.0
+hold = 8
+end_screen = true
+note = "Thanks for watching"
+
+[end_screen]
+title = "Thanks for watching!"
+button = "Subscribe"
+more = "Questions? Write a comment"
+url = "example.com/my-project"
+times = [0.6, 1.6, 2.4]      # when the title, the button and the rest appear, in seconds after the cut starts
+# face = { clip = "intro", time = 3.0 }
+
+[thumbnail]
+title = "Stop doing"
+highlight = "this"
+text = "Do it\nyourself"
+screen = { clip = "demo", time = 5.0, crop = "browser" }
+# face = { clip = "intro", time = 3.0 }
+
+# The vertical clip, about 35 seconds. Here the times are those of the finished tutorial.
+[[short]]
+start = 0.0
+end = 4.0
+headline = "The problem"
+crop = [0, 0, 1440]
+
+[[short]]
+start = 4.0
+end = 10.0
+headline = "The solution"
+crop = [0, 0, 1440]
+# zoom = [[6.0, [200, 200, 900]]]
+# picture_start = 20.0       show another part of the tutorial while the voice goes on
